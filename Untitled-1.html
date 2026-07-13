@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornada da Primeira Gravidez · NURA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B2730;
+  --ink-soft:#6B6570;
+  --paper:#FAF7F2;
+  --paper-alt:#F1EAD9;
+  --card:#FFFDF9;
+  --sage:#7C8B6F;
+  --sage-deep:#5F6E54;
+  --gold:#B98A5E;
+  --rose:#D8A9A0;
+  --line:#E3D9C6;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Karla',sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;margin:0;color:var(--ink);}
+a{color:inherit;}
+img{max-width:100%;}
+strong{color:var(--sage-deep);}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(250,247,242,.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+  padding:16px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:21px;letter-spacing:.01em;color:var(--sage-deep);line-height:1.1;}
+.brand small{display:block;font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:9.5px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase;margin-top:3px;}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 28px 40px;}
+
+/* ---------- trail nav (mapa da jornada) ---------- */
+.trail{
+  display:none;
+  position:fixed;left:34px;top:52%;transform:translateY(-50%);
+  flex-direction:column;gap:21px;z-index:55;
+}
+@media(min-width:1180px){
+  .trail{display:flex;}
+  .wrap{margin-left:150px;margin-right:auto;}
+}
+.wp{position:relative;display:flex;align-items:center;text-decoration:none;transform:translateX(var(--off,0px));}
+.wp .dot{width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--sage);transition:.25s;flex-shrink:0;}
+.wp:not(:last-child):after{content:'';position:absolute;top:12px;left:3px;width:2px;height:23px;background:var(--line);}
+.wp .tip{position:absolute;left:20px;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-soft);opacity:0;transform:translateX(-6px);transition:.2s;text-transform:uppercase;}
+.wp:hover .tip{opacity:1;transform:translateX(0);}
+.wp.active .dot{background:var(--sage);box-shadow:0 0 0 5px rgba(124,139,111,.18);}
+.wp.active .tip{opacity:1;transform:translateX(0);color:var(--sage-deep);}
+
+/* ---------- hero / abertura ---------- */
+.hero{padding:60px 0 10px;}
+.eyebrow{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.hero h1{font-size:40px;line-height:1.18;max-width:520px;}
+.hero .lead{font-size:17.5px;color:var(--ink-soft);margin-top:20px;max-width:520px;}
+.hero .lead p{margin:0 0 14px;}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 30px;margin:28px 0;}
+.card h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;font-family:'Karla',sans-serif;font-weight:700;color:var(--sage-deep);margin-bottom:16px;}
+
+.map-list{list-style:none;margin:0;padding:0;display:grid;gap:0;}
+.map-list li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;}
+.map-list li:last-child{border-bottom:none;}
+.map-list .n{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:13px;min-width:20px;flex-shrink:0;}
+.map-list .t{font-weight:700;color:var(--ink);}
+.map-list .d{color:var(--ink-soft);}
+.map-list span.line-break{display:block;font-size:14px;margin-top:2px;}
+
+.disclaimer{font-size:13px;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--paper-alt);}
+.disclaimer strong{color:var(--ink);}
+
+ol.howto{margin:0;padding-left:20px;}
+ol.howto li{margin-bottom:12px;padding-left:4px;}
+
+/* ---------- momento sections ---------- */
+.momento{padding:78px 0 6px;scroll-margin-top:90px;}
+.m-head{margin-bottom:36px;}
+.m-head .eyebrow{color:var(--gold);}
+.m-head h2{font-size:33px;line-height:1.2;}
+.m-head .m-sub{font-family:'Fraunces',serif;font-style:italic;color:var(--rose);font-size:18px;margin-top:14px;max-width:480px;}
+
+.m-block{margin:32px 0;}
+.s-label{font-family:'Karla',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:15px;}
+.m-block p{margin:0 0 12px;color:var(--ink);}
+.m-block ul.plain{padding-left:19px;margin:0;}
+.m-block ul.plain li{margin-bottom:9px;}
+.m-block .mini-note{font-size:13.5px;color:var(--ink-soft);font-style:italic;margin-top:10px;}
+
+/* checklist */
+ul.checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+ul.checklist li label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15.5px;}
+ul.checklist input[type=checkbox]{appearance:none;-webkit-appearance:none;width:19px;height:19px;border:2px solid var(--sage);border-radius:4px;flex-shrink:0;margin-top:2px;position:relative;cursor:pointer;background:var(--card);}
+ul.checklist input[type=checkbox]:checked{background:var(--sage);}
+ul.checklist input[type=checkbox]:checked:after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:rotate(40deg);}
+
+/* planner tables */
+.planner-wrap{overflow-x:auto;}
+table.planner{width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px;}
+table.planner th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding:9px 10px;border-bottom:2px solid var(--sage);}
+table.planner td{padding:11px 10px;border-bottom:1px solid var(--line);}
+table.planner input[type=text],table.planner input[type=date]{width:100%;border:none;background:transparent;font-family:'Karla',sans-serif;font-size:14.5px;color:var(--ink);border-bottom:1px dotted var(--line);padding:4px 2px;}
+table.planner input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:2px solid var(--sage);border-radius:3px;cursor:pointer;position:relative;}
+table.planner input[type=checkbox]:checked{background:var(--sage);}
+table.planner input[type=checkbox]:checked:after{content:'';position:absolute;left:4px;top:0px;width:4px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:rotate(40deg);}
+
+.fill-card{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;}
+.fill-card .field{display:flex;flex-direction:column;gap:6px;}
+.fill-card .field.full{grid-column:1/-1;}
+.fill-card label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+.fill-card input{border:none;border-bottom:1px solid var(--sage);background:transparent;font-family:'Karla',sans-serif;font-size:15px;padding:6px 2px;color:var(--ink);}
+
+/* notes */
+textarea.notes{width:100%;border:1px solid var(--line);border-radius:6px;
+  background:repeating-linear-gradient(var(--card),var(--card) 30px,var(--line) 31px);
+  font-family:'Karla',sans-serif;font-size:15px;line-height:31px;padding:6px 14px 0;color:var(--ink);resize:vertical;}
+textarea.notes:focus{outline:2px solid var(--sage);}
+.notes-prompt{font-style:italic;color:var(--ink-soft);margin-bottom:12px;}
+
+.next-block{margin-top:44px;padding-top:24px;border-top:1px dashed var(--line);}
+.next-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.next-text{color:var(--ink-soft);}
+
+/* ---------- Momento NURA (acolhimento) ---------- */
+.nura-moment{
+  position:relative;
+  margin:34px 0;
+  padding:22px 26px 22px 28px;
+  background:var(--paper-alt);
+  border-left:3px solid var(--gold);
+  border-radius:2px 8px 8px 2px;
+}
+.nura-moment .nm-label{
+  display:block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:9px;
+}
+.nura-moment p{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:19px;
+  line-height:1.5;
+  color:var(--sage-deep);
+  margin:0;
+}
+
+/* ---------- transition page (entre Momentos) ---------- */
+.transition-page{
+  padding:64px 0;
+  text-align:center;
+}
+.transition-page .tp-inner{
+  max-width:380px;margin:0 auto;
+  padding:40px 34px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--card);
+}
+.tp-check{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--sage);color:#fff;font-size:16px;
+  margin-bottom:18px;
+}
+.tp-done{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 6px;
+}
+.tp-momento{font-size:21px;margin-bottom:20px;}
+.tp-arrow{color:var(--line);font-size:18px;margin-bottom:16px;}
+.tp-next-label{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 6px;
+}
+.tp-next{font-size:23px;color:var(--sage-deep);}
+.tp-progress{margin-top:26px;display:flex;justify-content:center;gap:6px;}
+.tp-progress span{width:6px;height:6px;border-radius:50%;background:var(--line);}
+.tp-progress span.done{background:var(--sage);}
+
+/* ---------- emotional full-page moment ---------- */
+.emotional-page{
+  padding:110px 0;
+  text-align:center;
+}
+.emotional-page .ep-text{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:27px;
+  line-height:1.5;
+  color:var(--ink);
+  max-width:400px;
+  margin:0 auto;
+}
+.emotional-page .ep-mark{color:var(--gold);font-size:13px;letter-spacing:.5em;display:block;margin-bottom:26px;}
+
+@media(max-width:600px){
+  .emotional-page .ep-text{font-size:22px;}
+  .nura-moment p{font-size:17px;}
+}
+
+/* ---------- trimester / stat card grid ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 8px;}
+.stat-grid .sg-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 15px;}
+.stat-grid .sg-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.stat-grid .sg-card p{font-size:13.5px;margin:0;color:var(--ink-soft);line-height:1.55;}
+@media(max-width:600px){.stat-grid{grid-template-columns:1fr;}}
+
+.divider{text-align:center;color:var(--gold);letter-spacing:.7em;font-size:11px;margin:14px 0 0;user-select:none;}
+
+.closing-final{padding:90px 0 110px;text-align:center;}
+.closing-final .eyebrow{display:block;}
+.closing-final h2{font-size:30px;max-width:480px;margin:18px auto;}
+.closing-final p{max-width:460px;margin:0 auto 14px;color:var(--ink-soft);}
+.closing-final .signoff{margin-top:34px;font-family:'Fraunces',serif;font-style:italic;color:var(--sage-deep);font-size:17px;}
+
+footer.brandfoot{text-align:center;padding:30px 0 60px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+
+@media print{
+  .trail,.topbar{display:none !important;}
+  .wrap{margin:0 auto;max-width:100%;}
+  .momento{page-break-before:always;padding-top:20px;}
+  body{background:#fff;}
+  textarea.notes{background:var(--card);}
+}
+@media(max-width:600px){
+  .hero h1{font-size:31px;}
+  .fill-card{grid-template-columns:1fr;}
+  .m-head h2{font-size:26px;}
+  .card{padding:22px 20px;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">nura<small>jornada da primeira gravidez</small></span>
+</header>
+
+<nav class="trail" aria-label="Mapa da jornada NURA">
+  <a href="#momento-1" class="wp" style="--off:0px"><span class="dot"></span><span class="tip">Descoberta</span></a>
+  <a href="#momento-2" class="wp" style="--off:12px"><span class="dot"></span><span class="tip">1ª Consulta</span></a>
+  <a href="#momento-3" class="wp" style="--off:0px"><span class="dot"></span><span class="tip">Exames</span></a>
+  <a href="#momento-4" class="wp" style="--off:12px"><span class="dot"></span><span class="tip">Bem-estar</span></a>
+  <a href="#momento-5" class="wp" style="--off:0px"><span class="dot"></span><span class="tip">Financeiro</span></a>
+  <a href="#momento-6" class="wp" style="--off:12px"><span class="dot"></span><span class="tip">Enxoval</span></a>
+  <a href="#momento-7" class="wp" style="--off:0px"><span class="dot"></span><span class="tip">A Casa</span></a>
+  <a href="#momento-8" class="wp" style="--off:12px"><span class="dot"></span><span class="tip">A Mala</span></a>
+  <a href="#momento-9" class="wp" style="--off:0px"><span class="dot"></span><span class="tip">O Parto</span></a>
+  <a href="#momento-10" class="wp" style="--off:12px"><span class="dot"></span><span class="tip">Pós-parto</span></a>
+  <a href="#momento-11" class="wp" style="--off:0px"><span class="dot"></span><span class="tip">Nova Rotina</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">Bem-vinda à NURA</span>
+    <h1>Você não precisa passar por isso sozinha — nem precisa entender tudo hoje.</h1>
+    <div class="lead">
+      <p>Se você está lendo isso, alguma coisa em você mudou. Talvez ainda esteja tentando organizar o que sentir. Talvez já tenha uma lista de dúvidas maior do que o tempo que você tem pra resolvê-las. Talvez esteja recebendo um palpite diferente de cada pessoa ao seu redor — a sogra diz uma coisa, a internet diz outra, uma amiga diz outra completamente diferente.</p>
+      <p>A NURA existe pra resolver exatamente essa bagunça. Este material não é um livro pra você ler de uma vez. É uma ferramenta pra você usar, mês a mês, com um único compromisso: mostrar sempre qual é o seu <strong>próximo passo</strong> — nem o passo 10, nem o passo 3, só o de agora.</p>
+    </div>
+  </section>
+
+  <div class="card">
+    <h3>Como usar este planner</h3>
+    <ol class="howto">
+      <li>Este material está organizado em <strong>11 Momentos</strong>, na ordem em que eles normalmente acontecem na sua gravidez. Você não precisa ler tudo agora — cada Momento foi feito pra ser aberto quando ele chegar até você.</li>
+      <li>Dentro de cada Momento existe sempre a mesma lógica: primeiro você <strong>entende</strong> o que está acontecendo, depois você <strong>age</strong> (checklist), depois você <strong>organiza</strong> (planner) e por fim tem espaço livre pra <strong>anotar</strong> o que quiser guardar.</li>
+      <li>Os checklists e planners são interativos — você pode marcar, preencher e escrever direto aqui, na tela. Se preferir usar no papel, também dá pra imprimir qualquer página.</li>
+      <li>Guarde este arquivo num lugar fácil de achar no seu celular ou computador. Ele foi feito pra te acompanhar até o fim, não só pra ser lido uma vez.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Mapa da jornada</h3>
+    <ul class="map-list">
+      <li><span class="n">01</span><span><span class="t">Descoberta da Gravidez</span><span class="line-break d">O primeiro susto, a primeira alegria, e o que fazer nos próximos dias.</span></span></li>
+      <li><span class="n">02</span><span><span class="t">Primeira Consulta</span><span class="line-break d">Como chegar preparada e sair de lá mais tranquila do que entrou.</span></span></li>
+      <li><span class="n">03</span><span><span class="t">Exames e Organização</span><span class="line-break d">Entender o que é pedido, quando, e como manter tudo em ordem.</span></span></li>
+      <li><span class="n">04</span><span><span class="t">Alimentação e Bem-estar</span><span class="line-break d">Hábitos simples pra se sentir bem em cada fase do corpo.</span></span></li>
+      <li><span class="n">05</span><span><span class="t">Planejamento Financeiro</span><span class="line-break d">Organizar o dinheiro antes de sair comprando qualquer coisa.</span></span></li>
+      <li><span class="n">06</span><span><span class="t">Enxoval Inteligente</span><span class="line-break d">Comprar só o que importa, na hora certa, sem gastar à toa.</span></span></li>
+      <li><span class="n">07</span><span><span class="t">Preparando a Casa</span><span class="line-break d">Deixar o espaço pronto pra chegada, sem obra nem correria.</span></span></li>
+      <li><span class="n">08</span><span><span class="t">Mala da Maternidade</span><span class="line-break d">O que levar, quando montar, e como não esquecer nada.</span></span></li>
+      <li><span class="n">09</span><span><span class="t">O Grande Dia</span><span class="line-break d">Chegar no parto com um plano, não com pânico.</span></span></li>
+      <li><span class="n">10</span><span><span class="t">Primeiros Dias com o Bebê</span><span class="line-break d">Sobreviver (bem) às primeiras semanas em casa.</span></span></li>
+      <li><span class="n">11</span><span><span class="t">Nova Rotina</span><span class="line-break d">Encontrar um novo normal — pro bebê e pra você.</span></span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Como aproveitar melhor o material</h3>
+    <p>Você não vai conseguir (nem precisa) absorver os 11 Momentos numa tarde só. O ritmo certo é o da sua própria gravidez: quando um Momento chegar pra você, ele vai estar aqui, esperando, organizado, pronto pra ser usado.</p>
+    <p>Preencha os planners aos poucos — eles também funcionam como um registro de como foi essa fase da sua vida. E use os espaços de anotação sem cobrança nenhuma: não existe anotação pequena demais ou boba demais aqui dentro.</p>
+    <div class="disclaimer">
+      <strong>Um combinado importante:</strong> a NURA organiza, explica e acompanha — mas quem acompanha sua saúde e a do seu bebê é sempre o seu médico ou sua equipe de saúde. Sempre que este material tocar em algo relacionado à sua saúde, trate como um ponto de partida para a conversa com seu profissional de confiança, nunca como a palavra final.
+    </div>
+  </div>
+
+  <p class="divider">· · ·</p>
+
+  <section class="momento" id="momento-1">
+    <div class="m-head">
+      <span class="eyebrow">Momento 01</span>
+      <h2>Descoberta da Gravidez</h2>
+      <p class="m-sub">"Duas linhas mudaram sua tarde. Respira — a gente organiza o resto com você."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Não existe uma única forma "certa" de sentir isso. Você pode estar em êxtase. Pode estar em pânico. Pode estar as duas coisas ao mesmo tempo, na mesma hora, e isso não significa nada de errado com você ou com o quanto você quer esse bebê.</p>
+      <p>A descoberta costuma vir acompanhada de um turbilhão de perguntas que parecem urgentes, mas quase nenhuma delas precisa de resposta hoje. Seu único trabalho, nas próximas 48 horas, é digerir a notícia — não resolver a gravidez inteira.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>Um teste positivo (de farmácia ou de sangue) indica presença do hormônio hCG, produzido a partir da implantação do embrião. Isso confirma a gravidez, mas quem vai transformar essa informação em acompanhamento — datas, exames, orientações — é o seu médico, na primeira consulta.</p>
+      <p>Uma informação simples que já ajuda a se organizar: a <strong>data da última menstruação</strong> é o ponto de partida que os médicos usam pra estimar em que semana você está e qual a data provável do parto. Vale anotar isso agora, enquanto está fresco na memória.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Marque a primeira consulta obstétrica — não precisa ser no mesmo dia, mas quanto antes, melhor.</li>
+        <li>Se você já toma algum medicamento contínuo, fuma, bebe ou usa algum suplemento, fale com um médico antes de continuar ou parar por conta própria.</li>
+        <li>Escolha, com calma, quem você quer contar primeiro. Não existe prazo — é sua notícia, no seu tempo.</li>
+      </ul>
+      <p class="mini-note">Qualquer dúvida sobre sintomas, medicações ou sinais no corpo: essa é uma pergunta pra consulta, não pra pesquisa no Google às 2h da manhã.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Tentar decidir tudo no mesmo dia — enxoval, nome, tipo de parto. Nenhuma dessas decisões precisa ser hoje.</li>
+        <li>Parar ou começar medicamentos e suplementos por conta própria, sem falar com um médico.</li>
+        <li>Comparar o que você sente com o que "deveria" sentir, baseado no que outras pessoas contam.</li>
+        <li>Guardar sozinha os sentimentos mais difíceis, por achar que só o lado feliz pode ser compartilhado.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Anote a data de hoje e a data da última menstruação em algum lugar que não se perca — você vai usar essa segunda data na primeira consulta.</li>
+        <li>Se a ficha ainda não caiu, tudo bem. Ela cai em ritmos diferentes pra cada pessoa.</li>
+        <li>Se puder, converse com alguém de confiança nas próximas horas — não precisa carregar a notícia em silêncio até a consulta.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Você pode estar feliz e assustada na mesma respiração. As duas coisas cabem em você.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Primeiros passos após o positivo</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Marquei (ou agendei marcar) a primeira consulta obstétrica</span></label></li>
+        <li><label><input type="checkbox"><span>Anotei a data da última menstruação</span></label></li>
+        <li><label><input type="checkbox"><span>Revisei com um médico os medicamentos/suplementos que uso</span></label></li>
+        <li><label><input type="checkbox"><span>Decidi com quem vou compartilhar a notícia primeiro</span></label></li>
+        <li><label><input type="checkbox"><span>Reservei um momento hoje só pra respirar e sentir, sem resolver nada</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Seu primeiro registro</h3>
+      <div class="fill-card">
+        <div class="field"><label>Data que descobriu</label><input type="text" placeholder="dd/mm/aaaa"></div>
+        <div class="field"><label>Como descobriu</label><input type="text" placeholder="teste de farmácia, exame de sangue..."></div>
+        <div class="field"><label>Data da última menstruação</label><input type="text" placeholder="dd/mm/aaaa"></div>
+        <div class="field"><label>Quem já sabe</label><input type="text" placeholder="nomes"></div>
+        <div class="field full"><label>Como você se sentiu nesse primeiro momento</label><input type="text" placeholder="em uma frase"></div>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">O que você quer lembrar sobre este dia daqui a alguns anos?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Você acabou de dar o primeiro passo de uma jornada que vai durar meses — e não precisa correr para o segundo. Hoje, o suficiente é ter descoberto, ter sentido o que sentiu, e ter marcado (ou planejado marcar) sua primeira consulta.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">No próximo Momento, vamos te ajudar a chegar preparada na primeira consulta — o que levar, o que perguntar e como sair de lá mais tranquila do que entrou.</p>
+    </div>
+  </section>
+
+  <section class="emotional-page">
+    <span class="ep-mark">· · ·</span>
+    <p class="ep-text">Sua vida mudou hoje.<br>E tudo bem sentir medo.</p>
+  </section>
+
+  <section class="momento" id="momento-2">
+    <div class="m-head">
+      <span class="eyebrow">Momento 02</span>
+      <h2>Primeira Consulta</h2>
+      <p class="m-sub">"Você não precisa saber todas as perguntas certas. Só precisa chegar lá."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>É comum chegar na primeira consulta com a cabeça cheia e sair de lá sentindo que esqueceu de perguntar metade das coisas. Isso não é falta de preparo — é só muita informação nova de uma vez.</p>
+      <p>Essa consulta costuma marcar o início do seu acompanhamento oficial: é quando seu médico confirma a gravidez clinicamente, monta seu histórico e começa a desenhar, com você, como vai ser esse acompanhamento nos próximos meses.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>Na maioria dos casos, o médico vai conversar sobre seu histórico de saúde, calcular (ou confirmar) a idade gestacional e a data provável do parto, solicitar os primeiros exames de rotina e explicar como serão as próximas consultas. Cada profissional tem sua própria rotina — o mais importante aqui não é decorar um roteiro, é chegar com suas perguntas na mão.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Escreva suas perguntas <em>antes</em> da consulta — na hora, é fácil esquecer o que parecia tão importante em casa.</li>
+        <li>Reúna qualquer exame ou histórico médico recente que você já tenha.</li>
+        <li>Decida se quer levar alguém junto. Ter uma segunda pessoa ouvindo pode ajudar a lembrar depois do que foi dito.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Confiar que vai lembrar de tudo de cabeça — e sair da consulta com metade das dúvidas ainda na cabeça.</li>
+        <li>Sentir vergonha de perguntar algo "óbvio". Não existe pergunta boba nessa fase.</li>
+        <li>Esconder informações da sua saúde (uso de medicamentos, condições anteriores, histórico familiar) por achar que não é relevante.</li>
+        <li>Ir embora sem entender a data da próxima consulta ou os próximos passos.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Chegue com alguns minutos de antecedência — consultas iniciais costumam levar mais tempo que o previsto.</li>
+        <li>Peça pra anotar (ou anote você mesma) os pontos principais ditos pelo médico. É fácil misturar as informações depois.</li>
+        <li>Se sair com dúvidas que só surgiram depois, anote — elas viram as primeiras perguntas da próxima consulta.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Não existe pergunta boba. Só existe pergunta que ainda não foi feita.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · O que levar na consulta</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Documento de identificação</span></label></li>
+        <li><label><input type="checkbox"><span>Cartão do convênio (ou forma de pagamento, se particular)</span></label></li>
+        <li><label><input type="checkbox"><span>Exames ou histórico médico anterior, se houver</span></label></li>
+        <li><label><input type="checkbox"><span>Lista de perguntas já escrita</span></label></li>
+        <li><label><input type="checkbox"><span>Alguém de apoio, se você quiser companhia</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Preparando sua consulta</h3>
+      <div class="fill-card">
+        <div class="field"><label>Data e horário</label><input type="text" placeholder="dd/mm/aaaa às --:--"></div>
+        <div class="field"><label>Local</label><input type="text" placeholder="clínica / hospital"></div>
+        <div class="field"><label>Médico(a)</label><input type="text" placeholder="nome"></div>
+        <div class="field"><label>Levo alguém junto?</label><input type="text" placeholder="quem"></div>
+      </div>
+      <p class="mini-note" style="margin-top:22px;">Perguntas que quero levar:</p>
+      <div class="fill-card">
+        <div class="field full"><input type="text" placeholder="1."></div>
+        <div class="field full"><input type="text" placeholder="2."></div>
+        <div class="field full"><input type="text" placeholder="3."></div>
+        <div class="field full"><input type="text" placeholder="4."></div>
+      </div>
+      <p class="mini-note" style="margin-top:22px;">Depois da consulta, o que ficou combinado:</p>
+      <div class="fill-card">
+        <div class="field"><label>Idade gestacional estimada</label><input type="text" placeholder="semanas"></div>
+        <div class="field"><label>Data provável do parto</label><input type="text" placeholder="dd/mm/aaaa"></div>
+        <div class="field"><label>Próxima consulta</label><input type="text" placeholder="dd/mm/aaaa"></div>
+        <div class="field"><label>Exames solicitados</label><input type="text" placeholder="ver Momento 03"></div>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Como foi sair dessa consulta? O que ficou mais claro pra você?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Cada consulta que passa é um pouco de incerteza a menos e um pouco de chão a mais debaixo dos seus pés. Se ficou alguma dúvida, ela não se perdeu — ela só virou pauta da próxima vez.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">Provavelmente você saiu da consulta com uma lista de exames na mão. No próximo Momento, vamos te ajudar a entender o que é cada um e como se organizar sem perder nada pelo caminho.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Primeira Consulta</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Exames e Organização</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-3">
+    <div class="m-head">
+      <span class="eyebrow">Momento 03</span>
+      <h2>Exames e Organização</h2>
+      <p class="m-sub">"Cada exame é uma pergunta a menos pra você adivinhar sozinha."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Nomes de exames que você nunca tinha ouvido antes começam a aparecer em pedidos médicos, e é fácil se sentir perdida em meio a tantas siglas. A boa notícia: a maior parte deles segue um padrão bem conhecido, distribuído ao longo dos três trimestres — não é uma lista aleatória, é uma sequência com lógica.</p>
+      <p>Seu papel aqui não é entender de medicina. É manter tudo organizado e levar suas dúvidas pra quem pode respondê-las: seu médico.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>De forma geral, os exames de pré-natal seguem uma lógica por trimestre. Não é uma lista aleatória — cada fase tem seu foco:</p>
+      <div class="stat-grid">
+        <div class="sg-card">
+          <span class="sg-tag">1º trimestre</span>
+          <p>Sangue e urina, traçando um panorama geral da sua saúde, mais o primeiro ultrassom.</p>
+        </div>
+        <div class="sg-card">
+          <span class="sg-tag">2º trimestre</span>
+          <p>Acompanhamento do desenvolvimento do bebê e triagem de glicose.</p>
+        </div>
+        <div class="sg-card">
+          <span class="sg-tag">3º trimestre</span>
+          <p>Exames mais próximos do parto, de olho na reta final.</p>
+        </div>
+      </div>
+      <p class="mini-note">Cada médico e cada gestação têm particularidades — a tabela abaixo é uma referência geral, não uma receita fixa.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Crie um único lugar pra guardar todos os resultados — físico (uma pasta) ou digital (uma pasta no celular), o que for mais fácil pra você manter.</li>
+        <li>Sempre que receber um resultado novo, guarde (ou fotografe) no mesmo dia, antes que ele se perca entre outros papéis.</li>
+        <li>Leve sempre o exame anterior pra consulta seguinte, mesmo que o médico não peça.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Deixar os resultados espalhados entre bolsa, e-mail e aplicativos diferentes.</li>
+        <li>Não perguntar o significado de um termo desconhecido na hora — e passar dias pesquisando sozinha depois.</li>
+        <li>Achar que um exame "não é tão importante" e deixar de fazer sem conversar antes com o médico.</li>
+        <li>Só começar a organizar quando os papéis já viraram uma pilha difícil de revisar.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Tire uma foto de cada resultado assim que chegar às suas mãos — é o hábito mais simples que evita a maior dor de cabeça depois.</li>
+        <li>Se um termo do resultado parecer estranho, escreva a dúvida no espaço de anotações deste Momento e leve pra próxima consulta.</li>
+        <li>Use a tabela abaixo como um mapa geral, não como uma cobrança — cada gestação tem seu próprio ritmo de exames.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Você não precisa entender de medicina. Só precisa ter onde guardar as respostas.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Como se organizar para os exames</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Escolhi um único lugar (pasta física ou digital) pra guardar todos os resultados</span></label></li>
+        <li><label><input type="checkbox"><span>Tenho o hábito de fotografar cada resultado no dia em que chega</span></label></li>
+        <li><label><input type="checkbox"><span>Levo sempre o exame anterior na consulta seguinte</span></label></li>
+        <li><label><input type="checkbox"><span>Anoto dúvidas sobre resultados pra perguntar na próxima consulta, em vez de pesquisar sozinha</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Acompanhamento de exames</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Exame</th><th>Quando (geral)</th><th>Feito</th><th>Data</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hemograma completo</td><td>1º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Tipagem sanguínea e fator Rh</td><td>1º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Glicemia de jejum</td><td>1º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Sorologias (toxoplasmose, rubéola, sífilis, hepatites, HIV)</td><td>1º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Exame de urina e urocultura</td><td>1º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Ultrassom inicial</td><td>1º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Ultrassom morfológico</td><td>2º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Teste de tolerância à glicose</td><td>2º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Hemograma de repetição</td><td>3º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>Exsudato vaginal (estreptococo do grupo B)</td><td>3º trimestre</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+            <tr><td>+ o que seu médico pedir</td><td>—</td><td><input type="checkbox"></td><td><input type="text" placeholder="dd/mm"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">Esta é uma lista geral de referência. Seu médico pode pedir exames adicionais, diferentes ou em outra ordem, de acordo com o seu caso.</p>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Alguma dúvida ficou martelando na sua cabeça depois de um resultado? Anote aqui pra perguntar na próxima consulta.</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Organização não é sobre ser perfeita com papelada — é sobre tirar da sua cabeça o peso de lembrar tudo sozinha. Cada exame guardado no lugar certo é uma preocupação a menos rodando na sua mente.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">Com os exames em ordem, é hora de olhar pro dia a dia: o próximo Momento é sobre alimentação e bem-estar, com hábitos simples pra você se sentir bem em cada fase.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Exames e Organização</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Alimentação e Bem-estar</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-4">
+    <div class="m-head">
+      <span class="eyebrow">Momento 04</span>
+      <h2>Alimentação e Bem-estar</h2>
+      <p class="m-sub">"Cuidar de você, com gentileza, também é cuidar de quem está chegando."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Seu corpo está trabalhando em algo que exige energia, descanso e paciência — nem sempre nessa ordem. É comum a fome mudar de padrão, o sono pedir mais espaço no seu dia e certos cheiros ou sabores passarem a incomodar do nada. Nada disso é fraqueza, é o seu corpo se adaptando.</p>
+      <p>"Comer por dois" não é sobre dobrar quantidade — é sobre qualidade e regularidade, sempre calibradas com quem acompanha sua saúde. Esta seção não vai te dar dietas ou metas numéricas: isso é conversa pra você ter com seu médico ou nutricionista, que conhecem seu caso específico.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>Enjoos, azia, cansaço fora do comum e mudanças de apetite estão entre os desconfortos mais relatados, principalmente no início e no fim da gravidez. Eles tendem a variar bastante de pessoa pra pessoa — e de gravidez pra gravidez, se você já passou por outra.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Priorize pequenos hábitos consistentes em vez de mudanças drásticas de uma vez só.</li>
+        <li>Converse com seu médico ou nutricionista sobre orientações alimentares específicas pro seu momento — cada trimestre pode pedir ajustes diferentes.</li>
+        <li>Pergunte também sobre atividade física: o que é seguro e recomendado varia de pessoa pra pessoa.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Comparar o que você come (ou sente vontade de comer) com o que outras grávidas comem.</li>
+        <li>Sentir culpa por desejos ou aversões alimentares — eles são comuns e não definem o quão "certo" você está fazendo essa gravidez.</li>
+        <li>Parar de se movimentar por completo, ou o oposto, forçar exercícios intensos, sem orientação profissional.</li>
+        <li>Tratar o cansaço como preguiça, em vez de como um sinal do corpo pra desacelerar.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Mantenha água por perto ao longo do dia — é mais fácil manter o hábito quando a garrafa está sempre à vista.</li>
+        <li>Nos dias de enjoo, refeições menores e mais frequentes costumam ser mais confortáveis que três refeições grandes.</li>
+        <li>Descanse sem culpa quando o corpo pedir. Descanso, nessa fase, também é produtividade.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Descansar também é cuidar do bebê. Não é o contrário de produzir — é parte disso.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Pequenos hábitos que ajudam</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Bebo água ao longo do dia, não só quando sinto sede</span></label></li>
+        <li><label><input type="checkbox"><span>Como em intervalos menores nos dias de enjoo</span></label></li>
+        <li><label><input type="checkbox"><span>Descanso sem culpa quando o corpo pede</span></label></li>
+        <li><label><input type="checkbox"><span>Já perguntei ao médico ou nutricionista sobre orientação alimentar pro meu caso</span></label></li>
+        <li><label><input type="checkbox"><span>Já perguntei o que é seguro em termos de movimento/exercício nesta fase</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Check-in semanal de bem-estar</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Água ao longo do dia</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Refeições regulares</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Descanso de verdade</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+            <tr><td>Movimento leve (se liberado)</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">Esta tabela não é sobre acertar todos os dias — é só um espelho gentil de como a semana está sendo.</p>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Como seu corpo está essa semana? O que tem sido mais fácil, o que tem sido mais difícil?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Não existe versão perfeita de cuidar do corpo durante a gravidez — existe a versão possível, dia após dia. Pequenos hábitos consistentes valem mais do que qualquer mudança radical de uma semana só.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">Com o corpo e a rotina mais organizados, é hora de olhar pro bolso: o próximo Momento é sobre planejamento financeiro, antes de sair comprando qualquer coisa.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Alimentação e Bem-estar</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Planejamento Financeiro</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-5">
+    <div class="m-head">
+      <span class="eyebrow">Momento 05</span>
+      <h2>Planejamento Financeiro</h2>
+      <p class="m-sub">"Organizar o dinheiro agora poupa decisões no impulso depois."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>A ansiedade da gravidez costuma se transformar, em algum momento, em vontade de comprar — o carrinho, o berço, a roupinha, tudo de uma vez, como se isso resolvesse a inquietação de estar esperando. Faz sentido, mas raramente é o caminho mais leve pro seu bolso.</p>
+      <p>Olhar pro orçamento agora, com calma, evita duas armadilhas comuns: gastar mais do que o necessário logo no início, e chegar perto do parto sem ter separado dinheiro pro que realmente importa nessa reta final.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>De forma geral, os gastos de uma gravidez se distribuem em algumas frentes: exames e consultas (caso parte seja particular), enxoval, preparação do espaço do bebê, o parto em si (dependendo do seu plano de saúde ou rede pública) e o pós-parto. Cada família vive isso de um jeito diferente — o objetivo aqui não é uma fórmula única, é te dar um mapa pra organizar a sua realidade.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Mapeie as categorias de gasto que fazem sentido pro seu caso (veja o planner abaixo como ponto de partida).</li>
+        <li>Converse com seu trabalho (ou verifique seus direitos, se autônoma) sobre licença maternidade e prazos.</li>
+        <li>Antes de comprar qualquer item, pergunte: alguém próximo tem isso pra emprestar, passar adiante ou dar de presente?</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Comprar o enxoval inteiro nas primeiras semanas, por ansiedade, sem pesquisar preços.</li>
+        <li>Não perguntar sobre itens de segunda mão — muita coisa de bebê é usada por pouquíssimo tempo.</li>
+        <li>Deixar pra última hora a conversa sobre licença maternidade e direitos no trabalho.</li>
+        <li>Não separar uma reserva pro pós-parto, período em que os gastos costumam continuar surpreendendo.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Pesquise preços em pelo menos dois ou três lugares antes de comprar itens grandes (berço, carrinho, bebê-conforto).</li>
+        <li>Revise seu planejamento financeiro uma vez por mês — ele muda conforme a gravidez avança.</li>
+        <li>Separe o "essencial pra já" do "posso comprar depois" — nem tudo precisa estar pronto no primeiro trimestre.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Você não precisa ter tudo resolvido hoje. Só o próximo passo.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Antes de sair comprando</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Pesquisei preços antes de decidir por um item</span></label></li>
+        <li><label><input type="checkbox"><span>Perguntei a amigas e família sobre itens usados ou emprestados</span></label></li>
+        <li><label><input type="checkbox"><span>Conversei com meu trabalho sobre licença maternidade e direitos</span></label></li>
+        <li><label><input type="checkbox"><span>Defini um valor aproximado por categoria antes de começar a comprar</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Orçamento da gravidez</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Categoria</th><th>Estimado</th><th>Real</th><th>Diferença</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Exames e consultas particulares</td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td></tr>
+            <tr><td>Enxoval do bebê</td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td></tr>
+            <tr><td>Quarto / móveis do bebê</td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td></tr>
+            <tr><td>Parto (particular/plano, se houver)</td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td></tr>
+            <tr><td>Pós-parto (fraldas, itens de recuperação)</td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td></tr>
+            <tr><td>Outros</td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td><td><input type="text" placeholder="R$"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Alguma preocupação financeira que você queira colocar no papel, só pra tirar da cabeça?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Um orçamento não é uma prisão — é um mapa. Ele existe pra você tomar decisões com mais clareza, não pra te fazer sentir culpa por cada compra.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">Com o orçamento no papel, chegou a hora de falar do enxoval — o que realmente vale comprar, e quando.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Planejamento Financeiro</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Enxoval Inteligente</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-6">
+    <div class="m-head">
+      <span class="eyebrow">Momento 06</span>
+      <h2>Enxoval Inteligente</h2>
+      <p class="m-sub">"Nem tudo precisa ser novo. Nem tudo precisa ser agora."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Toda vitrine, toda propaganda e toda lista pronta parece dizer que o bebê precisa de dezenas de itens diferentes desde o primeiro dia. Na prática, o essencial é bem menor do que o mercado sugere — e um bebê recém-nascido cresce rápido demais pra justificar exagero em qualquer tamanho.</p>
+      <p>O enxoval inteligente não é sobre comprar pouco por economia forçada. É sobre comprar o que realmente vai ser usado, no momento em que vai ser usado.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>O enxoval costuma se dividir em algumas frentes práticas: roupinhas, itens de higiene, alimentação/amamentação, sono e passeio. Cada uma dessas frentes tem itens essenciais pros primeiros dias e itens que podem esperar — a tabela abaixo já separa isso pra você.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Antes de comprar qualquer coisa, pergunte a pessoas próximas se têm itens de bebê pra emprestar ou passar adiante.</li>
+        <li>Compre poucas peças de roupa no tamanho recém-nascido — a troca de tamanho costuma acontecer mais rápido do que se imagina.</li>
+        <li>Separe o que é essencial ter pronto até o parto do que pode ser comprado com calma depois.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Comprar roupas em excesso no tamanho recém-nascido, que dura pouquíssimas semanas.</li>
+        <li>Comprar tudo novo, sem perguntar antes sobre itens usados em bom estado.</li>
+        <li>Deixar a decisão de compra pra última hora, gerando compras por impulso e mais caras.</li>
+        <li>Seguir listas prontas da internet sem adaptar pra sua realidade e sua rotina.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Prefira itens práticos a itens "fofos" — no dia a dia, praticidade ganha da estética.</li>
+        <li>Peça listas de amigas que já passaram por isso, mas use como referência, não como regra.</li>
+        <li>Deixe uma pequena reserva de compras pra depois do nascimento — só aí você vai saber exatamente do que precisa a mais.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Comprar menos, com calma, também é uma forma de cuidado.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Antes de comprar o enxoval</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Perguntei sobre itens de segunda mão com amigas e família</span></label></li>
+        <li><label><input type="checkbox"><span>Priorizei o essencial pros primeiros dias</span></label></li>
+        <li><label><input type="checkbox"><span>Evitei comprar muita roupa só no tamanho recém-nascido</span></label></li>
+        <li><label><input type="checkbox"><span>Revisei minha lista antes de fechar qualquer compra grande</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Lista de enxoval por categoria</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Item</th><th>Categoria</th><th>Qtd. sugerida</th><th>Já tenho</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Body manga curta e longa</td><td>Roupinhas</td><td>6 a 8</td><td><input type="checkbox"></td></tr>
+            <tr><td>Macacão</td><td>Roupinhas</td><td>4 a 6</td><td><input type="checkbox"></td></tr>
+            <tr><td>Meias e luvinhas</td><td>Roupinhas</td><td>3 pares</td><td><input type="checkbox"></td></tr>
+            <tr><td>Touca</td><td>Roupinhas</td><td>1 a 2</td><td><input type="checkbox"></td></tr>
+            <tr><td>Fraldas tamanho RN</td><td>Higiene</td><td>1 pacote</td><td><input type="checkbox"></td></tr>
+            <tr><td>Lenços umedecidos</td><td>Higiene</td><td>2 a 3 pacotes</td><td><input type="checkbox"></td></tr>
+            <tr><td>Banheira e toalha com capuz</td><td>Higiene</td><td>1 de cada</td><td><input type="checkbox"></td></tr>
+            <tr><td>Kit de amamentação / mamadeiras</td><td>Alimentação</td><td>conforme orientação</td><td><input type="checkbox"></td></tr>
+            <tr><td>Babadores</td><td>Alimentação</td><td>4 a 6</td><td><input type="checkbox"></td></tr>
+            <tr><td>Berço ou moisés</td><td>Sono</td><td>1</td><td><input type="checkbox"></td></tr>
+            <tr><td>Lençóis e cobertor leve</td><td>Sono</td><td>2 a 3 jogos</td><td><input type="checkbox"></td></tr>
+            <tr><td>Bebê conforto</td><td>Passeio</td><td>1</td><td><input type="checkbox"></td></tr>
+            <tr><td>Carrinho ou sling/canguru</td><td>Passeio</td><td>1</td><td><input type="checkbox"></td></tr>
+            <tr><td>Bolsa maternidade</td><td>Passeio</td><td>1</td><td><input type="checkbox"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">Quantidades são apenas sugestões gerais — ajuste conforme sua rotina, clima da sua região e o que já tiver disponível.</p>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Tem algum item que você está em dúvida se vale a pena comprar? Anote aqui.</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Um enxoval bem pensado cabe em muito menos espaço — e em muito menos dinheiro — do que qualquer vitrine sugere. O que realmente importa é ter o essencial pronto, com tranquilidade.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">Com o enxoval encaminhado, é hora de olhar pra casa: o próximo Momento te ajuda a preparar o espaço pra chegada do bebê, sem obra nem correria.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Enxoval Inteligente</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Preparando a Casa</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-7">
+    <div class="m-head">
+      <span class="eyebrow">Momento 07</span>
+      <h2>Preparando a Casa</h2>
+      <p class="m-sub">"Não precisa de reforma. Precisa de um cantinho pronto e seguro."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>É fácil se comparar com quartinhos de bebê perfeitos que a gente vê por aí e sentir que sua casa "não está pronta". Mas o que realmente importa nas primeiras semanas é função e segurança — não estética. Um quarto simples, organizado e seguro cumpre exatamente o papel que ele precisa cumprir.</p>
+      <p>Preparar a casa é menos sobre decoração e mais sobre logística: onde as coisas vão ficar, como vai ser o caminho até o bebê às 3h da manhã, o que precisa estar por perto sem que você precise se levantar cinco vezes.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>Nessa fase, a maioria das famílias organiza um espaço de sono seguro pro bebê, uma estação de troca de fraldas com o essencial por perto, e pequenos ajustes de segurança nos cômodos mais usados da casa. Nada disso precisa ficar pronto de uma vez — mas vale começar com antecedência, sem deixar tudo pra última semana.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Monte o berço ou moisés com antecedência e teste se está tudo firme e funcionando.</li>
+        <li>Organize uma "estação" com fraldas, lenços e roupas por perto do local onde você vai trocar o bebê com mais frequência.</li>
+        <li>Teste o caminho que você vai fazer à noite até o bebê — iluminação baixa e sem obstáculos faz toda diferença no cansaço das primeiras semanas.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Focar só na decoração do quarto e deixar a parte funcional (segurança, praticidade) em segundo plano.</li>
+        <li>Deixar a montagem de móveis e equipamentos pra última semana antes do parto.</li>
+        <li>Não testar itens antes (berço, bebê-conforto, monitor) e descobrir problemas só quando o bebê já está em casa.</li>
+        <li>Achar que a casa inteira precisa estar "à prova de bebê" desde o primeiro dia — isso é um processo gradual, que acompanha o desenvolvimento dele.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Monte e teste móveis com pelo menos algumas semanas de antecedência do parto.</li>
+        <li>Use luzes noturnas de baixa intensidade no caminho até o quarto do bebê.</li>
+        <li>Deixe duplicatas de itens essenciais (fraldas, lenços) em mais de um cômodo, pra evitar idas e vindas desnecessárias.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Sua casa não precisa ser perfeita. Precisa ser segura — e isso já é muito.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Segurança básica antes da chegada</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Berço ou moisés montado e testado</span></label></li>
+        <li><label><input type="checkbox"><span>Iluminação noturna no caminho até o quarto do bebê</span></label></li>
+        <li><label><input type="checkbox"><span>Estação de troca organizada com o essencial por perto</span></label></li>
+        <li><label><input type="checkbox"><span>Produtos de limpeza e itens de risco fora do alcance nos cômodos principais</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Preparação por cômodo</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Cômodo</th><th>O que precisa</th><th>Feito</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Quarto do bebê</td><td>Berço, troca, iluminação noturna</td><td><input type="checkbox"></td></tr>
+            <tr><td>Banheiro</td><td>Banheira, itens de higiene do bebê</td><td><input type="checkbox"></td></tr>
+            <tr><td>Sala</td><td>Espaço confortável pra amamentar/descansar com o bebê</td><td><input type="checkbox"></td></tr>
+            <tr><td>Cozinha</td><td>Organização pra mamadeiras/esterilização, se for o caso</td><td><input type="checkbox"></td></tr>
+            <tr><td>Outro</td><td><input type="text" placeholder="qual cômodo"></td><td><input type="checkbox"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Como você imagina o dia a dia da casa nas primeiras semanas com o bebê?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Uma casa pronta pra receber um bebê não é uma casa perfeita — é uma casa pensada. Cada pequeno ajuste que você faz agora é um pouco menos de esforço nas madrugadas que vêm por aí.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">Com a casa em ordem, falta só um passo antes do grande dia: montar a mala da maternidade.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Preparando a Casa</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Mala da Maternidade</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-8">
+    <div class="m-head">
+      <span class="eyebrow">Momento 08</span>
+      <h2>Mala da Maternidade</h2>
+      <p class="m-sub">"Uma mala pronta é uma preocupação a menos na hora que menos se espera."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Ninguém controla exatamente quando o trabalho de parto vai começar — e é exatamente por isso que a mala pronta com antecedência é um dos gestos mais tranquilizadores dessa reta final. Ela tira do jogo o "e se começar agora e eu não estiver pronta".</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>De forma geral, recomenda-se deixar a mala pronta a partir do terceiro trimestre, entre as semanas 34 e 36 — mas seu médico pode te orientar de forma mais precisa, considerando o seu caso. A partir desse ponto, o ideal é revisar a mala uma vez por mês e mantê-la sempre por perto.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Confirme com o hospital ou maternidade o que eles já fornecem (alguns oferecem itens como a primeira roupinha do bebê ou fraldas) — isso evita levar item duplicado.</li>
+        <li>Organize os documentos em uma única pasta ou envelope, dentro da mala.</li>
+        <li>Deixe a mala num lugar de fácil acesso, perto da porta, a partir do terceiro trimestre final.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Deixar pra montar a mala só quando o trabalho de parto já começou.</li>
+        <li>Esquecer documentos essenciais, como a carteira do pré-natal com o histórico de exames.</li>
+        <li>Levar itens em excesso "por garantia", deixando a mala pesada e difícil de carregar.</li>
+        <li>Não confirmar com a maternidade o que já está incluso, levando duplicidade de itens.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Divida em três malas menores (sua, do bebê, e documentos/acompanhante) — fica mais fácil de organizar e de carregar.</li>
+        <li>Revise a lista uma vez por mês a partir do momento em que a mala estiver pronta.</li>
+        <li>Guarde o carregador de celular dentro da mala — é um dos itens mais esquecidos.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Uma mala pronta é uma preocupação a menos, guardada quietinha perto da porta.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Quando fazer as malas</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Comecei a organizar a mala a partir da semana 34-36 (ou orientação do meu médico)</span></label></li>
+        <li><label><input type="checkbox"><span>Confirmei com o hospital/maternidade o que eles fornecem</span></label></li>
+        <li><label><input type="checkbox"><span>Organizei os documentos em uma pasta única</span></label></li>
+        <li><label><input type="checkbox"><span>Deixei a mala perto da porta, de fácil acesso</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · As três malas</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Item</th><th>Mala</th><th>Pronto</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Camisola ou pijama de amamentação</td><td>Mamãe</td><td><input type="checkbox"></td></tr>
+            <tr><td>Roupão e chinelo</td><td>Mamãe</td><td><input type="checkbox"></td></tr>
+            <tr><td>Absorvente pós-parto</td><td>Mamãe</td><td><input type="checkbox"></td></tr>
+            <tr><td>Sutiã de amamentação</td><td>Mamãe</td><td><input type="checkbox"></td></tr>
+            <tr><td>Necessaire de higiene pessoal</td><td>Mamãe</td><td><input type="checkbox"></td></tr>
+            <tr><td>Roupa para a saída da maternidade</td><td>Mamãe</td><td><input type="checkbox"></td></tr>
+            <tr><td>Body e macacão (poucas peças)</td><td>Bebê</td><td><input type="checkbox"></td></tr>
+            <tr><td>Touca, meias e manta</td><td>Bebê</td><td><input type="checkbox"></td></tr>
+            <tr><td>Fraldas tamanho RN</td><td>Bebê</td><td><input type="checkbox"></td></tr>
+            <tr><td>Roupa para a saída da maternidade do bebê</td><td>Bebê</td><td><input type="checkbox"></td></tr>
+            <tr><td>Documento de identidade e carteirinha do convênio</td><td>Documentos</td><td><input type="checkbox"></td></tr>
+            <tr><td>Carteira do pré-natal com exames</td><td>Documentos</td><td><input type="checkbox"></td></tr>
+            <tr><td>Plano de parto (se tiver)</td><td>Documentos</td><td><input type="checkbox"></td></tr>
+            <tr><td>Muda de roupa para o acompanhante + carregador de celular</td><td>Documentos</td><td><input type="checkbox"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Alguma coisa específica que você não pode esquecer de levar? Anote aqui, antes que esqueça.</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>A partir de agora, essa mala é o seu seguro contra o imprevisto. Com ela pronta, você pode voltar a atenção pra outra coisa: se preparar emocionalmente pro grande dia.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">O próximo Momento é sobre o dia do parto em si — como chegar lá com um plano, não com pânico.</p>
+    </div>
+  </section>
+
+  <section class="emotional-page">
+    <span class="ep-mark">· · ·</span>
+    <p class="ep-text">Daqui a pouco, alguém que só existiu dentro de você vai existir no mundo.</p>
+  </section>
+
+  <section class="momento" id="momento-9">
+    <div class="m-head">
+      <span class="eyebrow">Momento 09</span>
+      <h2>O Grande Dia</h2>
+      <p class="m-sub">"Você não precisa controlar como vai ser. Só precisa saber qual é o seu próximo passo."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Não existe roteiro fixo pro parto — e tudo bem. Ter um plano não é sobre garantir que tudo vai acontecer exatamente como imaginado, é sobre chegar nesse dia sabendo quais são suas preferências, quem você quer por perto, e o que fazer se algo sair diferente do esperado.</p>
+      <p>A flexibilidade também faz parte do plano. Um bom plano de parto é aquele que te dá clareza sem te prender a expectativas rígidas.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>De forma geral, alguns sinais costumam indicar que o trabalho de parto pode estar se aproximando: contrações que ficam regulares e mais intensas, rompimento da bolsa, ou uma mudança perceptível nos movimentos do bebê. Cada gestação é única, e é o seu médico quem vai te orientar exatamente quais sinais prestar atenção e em que momento procurar a maternidade no seu caso.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Converse com seu médico, ainda antes do parto, sobre suas preferências e sobre os sinais específicos que ele recomenda observar.</li>
+        <li>Organize uma lista de contatos importantes pra avisar no dia (veja o planner abaixo).</li>
+        <li>Combine com seu acompanhante, com antecedência, qual vai ser o papel dele nesse dia.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Não conversar com o médico sobre o que esperar, chegando ao grande dia sem nenhuma orientação prévia.</li>
+        <li>Deixar pra última hora a lista de contatos e o caminho até a maternidade.</li>
+        <li>Tratar o plano de parto como algo rígido, em vez de uma referência flexível.</li>
+        <li>Evitar completamente o assunto por medo, o que costuma aumentar a ansiedade, não diminuir.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Teste o trajeto até o hospital ou maternidade com antecedência, incluindo um horário alternativo (trânsito, por exemplo).</li>
+        <li>Deixe a lista de contatos salva no celular e também impressa dentro da mala.</li>
+        <li>Permita-se mudar de ideia no dia — o plano existe pra te dar direção, não pra te cobrar.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Respira. Você já chegou até aqui — e isso já diz muito sobre você.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Sinais para ficar de olho</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Sei quais sinais meu médico pediu pra eu observar especificamente</span></label></li>
+        <li><label><input type="checkbox"><span>Sei quando (e como) entrar em contato com a maternidade</span></label></li>
+        <li><label><input type="checkbox"><span>Testei o trajeto até o hospital/maternidade</span></label></li>
+        <li><label><input type="checkbox"><span>Combinei com meu acompanhante o papel dele nesse dia</span></label></li>
+      </ul>
+      <p class="mini-note">Este checklist é organizacional — qualquer sinal ou sintoma no corpo deve ser avaliado diretamente com seu médico ou maternidade, não por conta própria.</p>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Meu plano de parto</h3>
+      <div class="fill-card">
+        <div class="field full"><label>Quem eu quero por perto</label><input type="text" placeholder="nomes"></div>
+        <div class="field full"><label>Preferências sobre o parto (conversar com o médico)</label><input type="text" placeholder="suas preferências"></div>
+        <div class="field"><label>Hospital / maternidade</label><input type="text" placeholder="nome e endereço"></div>
+        <div class="field"><label>Médico(a) responsável</label><input type="text" placeholder="nome"></div>
+      </div>
+      <p class="mini-note" style="margin-top:22px;">Contatos importantes pra avisar:</p>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead><tr><th>Nome</th><th>Relação</th><th>Telefone</th></tr></thead>
+          <tbody>
+            <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">O que você sente ao pensar no grande dia? Medo, ansiedade, alegria — não precisa filtrar nada aqui.</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Seja qual for o caminho que esse dia tomar, ele termina com você conhecendo alguém que só existiu, até agora, dentro de você. Isso, nenhum plano precisa garantir — ele já está garantido.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">No próximo Momento, vamos falar sobre as primeiras semanas em casa com o bebê — e sobre como cuidar de você nesse período também.</p>
+    </div>
+  </section>
+
+  <section class="emotional-page">
+    <span class="ep-mark">· · ·</span>
+    <p class="ep-text">E, de repente, existe alguém novo no mundo.<br>Vocês dois estão apenas começando.</p>
+  </section>
+
+  <section class="momento" id="momento-10">
+    <div class="m-head">
+      <span class="eyebrow">Momento 10</span>
+      <h2>Primeiros Dias com o Bebê</h2>
+      <p class="m-sub">"Sobreviver bem a essas semanas já é uma vitória enorme."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>As primeiras semanas com um recém-nascido costumam ser das mais intensas da vida de qualquer mãe — não porque algo está errado, mas porque tudo é novo ao mesmo tempo: o corpo do bebê, o seu próprio corpo se recuperando, o sono fragmentado, os hormônios se reorganizando.</p>
+      <p>É bem comum sentir uma leve tristeza ou instabilidade emocional nos primeiros dias — algo passageiro, que costuma se resolver sozinho em pouco tempo. Se essa sensação persistir por mais tempo ou parecer maior do que isso, vale conversar com seu médico. Voltamos a esse ponto com mais calma no próximo Momento.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>Um recém-nascido costuma repetir um ciclo de mamar, dormir e trocar fralda várias vezes ao dia, sem um horário fixo. Isso não é falta de rotina sua — é assim que essa fase realmente é. A rotina vai se organizando aos poucos, nas próprias semanas seguintes.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Aceite ajuda sempre que for oferecida — com comida, com tarefas de casa, com o próprio bebê por alguns minutos.</li>
+        <li>Descanse quando o bebê descansa, mesmo que isso signifique deixar tarefas de lado.</li>
+        <li>Mantenha as consultas do pediatra em dia — elas são o principal acompanhamento da saúde do bebê nessa fase.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Recusar ajuda por orgulho ou por achar que "deveria dar conta sozinha".</li>
+        <li>Tentar retomar a rotina de antes rápido demais, sem dar tempo pra recuperação do corpo.</li>
+        <li>Comparar seu bebê (ou sua rotina) com a de outras famílias.</li>
+        <li>Deixar de lado o próprio descanso e a própria alimentação enquanto cuida do bebê.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Se possível, deixe refeições simples prontas ou congeladas antes do parto — vai facilitar muito nas primeiras semanas.</li>
+        <li>Peça ajuda de forma específica ("pode fazer o almoço hoje?") — é mais fácil das pessoas ajudarem quando sabem exatamente como.</li>
+        <li>Use o planner abaixo pra acompanhar o ritmo do bebê — isso também ajuda nas consultas com o pediatra.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Você não está atrasada. Cada bebê, e cada mãe, encontra o próprio ritmo.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Cuidados com você</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Aceito ajuda quando ela é oferecida</span></label></li>
+        <li><label><input type="checkbox"><span>Descanso quando o bebê descansa</span></label></li>
+        <li><label><input type="checkbox"><span>Não me cobro por comparação com outras rotinas</span></label></li>
+        <li><label><input type="checkbox"><span>Mantenho as consultas do bebê com o pediatra em dia</span></label></li>
+      </ul>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Registro diário do bebê</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Horário</th><th>Mamada</th><th>Fralda</th><th>Sono</th><th>Observação</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="text" placeholder="--:--"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text" placeholder="duração"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" placeholder="--:--"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text" placeholder="duração"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" placeholder="--:--"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text" placeholder="duração"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" placeholder="--:--"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text" placeholder="duração"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" placeholder="--:--"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text" placeholder="duração"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text" placeholder="--:--"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text" placeholder="duração"></td><td><input type="text"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note">Use quantas linhas precisar — este registro é seu, no seu ritmo. Ele também ajuda a levar informações concretas pro pediatra.</p>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Como você está, de verdade — além de como o bebê está?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Não existe manual que prepare completamente pra essas primeiras semanas — e está tudo bem que seja assim. Cada dia que passa, você e o bebê aprendem um ritmo próprio, que é só de vocês dois.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">A seguir</p>
+      <p class="next-text">No último Momento desta jornada, vamos falar sobre encontrar um novo normal — pro bebê, e principalmente, pra você.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu esta etapa</p>
+      <h3 class="tp-momento">Primeiros Dias com o Bebê</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">Agora começa</p>
+      <h3 class="tp-next">Nova Rotina</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="momento" id="momento-11">
+    <div class="m-head">
+      <span class="eyebrow">Momento 11</span>
+      <h2>Nova Rotina</h2>
+      <p class="m-sub">"Encontrar um novo normal não é sobre voltar a ser quem você era antes."</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Entenda o momento</h3>
+      <p>Depois das primeiras semanas mais intensas, a vida começa a ganhar um ritmo — ainda diferente do que você tinha antes, mas mais previsível. Esse é o momento de parar de tentar "voltar ao normal" e começar a construir um normal novo, que inclui o bebê e também inclui você.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que está acontecendo</h3>
+      <p>Aos poucos, famílias encontram um ritmo próprio de sono, alimentação e organização da casa. Emocionalmente, também é comum que as coisas continuem se ajustando por um tempo. A leve instabilidade dos primeiros dias tende a passar — mas se a tristeza, a ansiedade ou a sensação de "não ser você mesma" continuarem por mais de duas semanas, ou vierem mais fortes do que isso, é hora de conversar com seu médico. Isso é comum, é tratável, e buscar ajuda é um cuidado, não uma fraqueza.</p>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">O que fazer agora</h3>
+      <ul class="plain">
+        <li>Construa uma rotina semanal flexível, com blocos de tempo — inclusive pequenos momentos só seus.</li>
+        <li>Reative (ou monte) sua rede de apoio: pessoas que você pode chamar quando precisar de ajuda prática ou só de conversa.</li>
+        <li>Revise seu planejamento financeiro do Momento 05 agora que a realidade do dia a dia já é conhecida.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Erros comuns</h3>
+      <ul class="plain">
+        <li>Esperar "voltar a ser" exatamente quem você era antes, no mesmo ritmo de antes.</li>
+        <li>Se isolar em vez de pedir apoio, achando que deveria conseguir sozinha.</li>
+        <li>Ignorar sinais persistentes de tristeza ou ansiedade, achando que "toda mãe passa por isso" sem precisar de ajuda.</li>
+        <li>Comparar seu ritmo de adaptação com o de outras mães.</li>
+      </ul>
+    </div>
+
+    <div class="m-block">
+      <h3 class="s-label">Dicas práticas</h3>
+      <ul class="plain">
+        <li>Monte uma rotina como um guia solto, não como uma cobrança rígida — bebês mudam de fase o tempo todo.</li>
+        <li>Agende pequenos momentos de autocuidado, mesmo que curtos — eles fazem diferença acumulada.</li>
+        <li>Volte a este planner sempre que quiser — a jornada não termina aqui, ela só muda de forma.</li>
+      </ul>
+    </div>
+
+    <div class="nura-moment">
+      <span class="nm-label">Momento NURA</span>
+      <p>Você não precisa voltar a ser quem era antes. Pode ser alguém novo, e ainda assim ser você.</p>
+    </div>
+
+    <div class="m-block checklist-block">
+      <h3 class="s-label">Checklist · Sinais de que vale conversar com alguém</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Me sinto triste, ansiosa ou "fora de mim" por mais de duas semanas seguidas</span></label></li>
+        <li><label><input type="checkbox"><span>Tenho dificuldade de me conectar com o bebê ou comigo mesma</span></label></li>
+        <li><label><input type="checkbox"><span>Sinto que não tenho com quem desabafar</span></label></li>
+        <li><label><input type="checkbox"><span>Algo em mim não parece "eu", e isso já dura um tempo</span></label></li>
+      </ul>
+      <p class="mini-note">Se algum desses pontos soa familiar, vale conversar com seu médico — é um cuidado simples e comum, não um sinal de fracasso. Se em algum momento vier junto pensamento de se machucar ou machucar o bebê, isso é uma emergência: procure ajuda imediata de um serviço de saúde ou de alguém de confiança, agora.</p>
+    </div>
+
+    <div class="m-block planner-block">
+      <h3 class="s-label">Planner · Minha nova rotina semanal</h3>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead>
+            <tr><th>Bloco</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Manhã</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td>Tarde</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td>Noite</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td>Meu momento</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mini-note" style="margin-top:22px;">Minha rede de apoio (quem eu posso chamar):</p>
+      <div class="planner-wrap">
+        <table class="planner">
+          <thead><tr><th>Nome</th><th>Pra quê</th><th>Contato</th></tr></thead>
+          <tbody>
+            <tr><td><input type="text"></td><td><input type="text" placeholder="ex: ajuda prática, conversa..."></td><td><input type="text"></td></tr>
+            <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+            <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="m-block notes-block">
+      <h3 class="s-label">Espaço para anotações</h3>
+      <p class="notes-prompt">Como você mudou nesses meses? O que você quer guardar da mulher que você era antes de virar mãe?</p>
+      <textarea class="notes" placeholder="Escreva aqui..." rows="5"></textarea>
+    </div>
+
+    <div class="m-block closing-block">
+      <h3 class="s-label">Encerramento</h3>
+      <p>Não existe uma linha de chegada exata pra "nova rotina" — ela vai se ajustando, mês após mês, sempre um pouco mais leve do que no começo. E você, com o tempo, também vai se reconhecendo de novo dentro dela.</p>
+    </div>
+
+    <div class="next-block">
+      <p class="next-label">Sobre esta jornada</p>
+      <p class="next-text">Este foi o último dos 11 Momentos — mas não é o fim do uso deste material. Volte a ele sempre que precisar relembrar um passo, revisar um planner ou só reler alguma anotação sua.</p>
+    </div>
+  </section>
+
+  <section class="transition-page">
+    <div class="tp-inner">
+      <span class="tp-check">✓</span>
+      <p class="tp-done">Você concluiu</p>
+      <h3 class="tp-momento">Os 11 Momentos da NURA</h3>
+      <p class="tp-arrow">↓</p>
+      <p class="tp-next-label">E agora</p>
+      <h3 class="tp-next">Uma nova mulher, num novo ritmo</h3>
+      <div class="tp-progress">
+        <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-final">
+    <span class="eyebrow">Até aqui, com você</span>
+    <h2>Você esperava um ebook. Terminou com uma ferramenta que caminhou a sua gravidez inteira ao seu lado.</h2>
+    <p>A NURA nasceu pra ser exatamente isso: não mais uma fonte de informação solta, mas uma companhia organizada, calma e prática — do positivo no teste até a nova rotina em casa.</p>
+    <p class="signoff">Um passo de cada vez. Sempre.</p>
+  </section>
+
+</main>
+
+<footer class="brandfoot">NURA · Jornada da Primeira Gravidez</footer>
+
+<script>
+(function(){
+  var waypoints = document.querySelectorAll('.wp');
+  var map = {};
+  waypoints.forEach(function(w){ map[w.getAttribute('href').slice(1)] = w; });
+  var sections = document.querySelectorAll('.momento');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var wp = map[e.target.id];
+        if(!wp) return;
+        if(e.isIntersecting){
+          waypoints.forEach(function(w){w.classList.remove('active');});
+          wp.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-40% 0px -50% 0px'});
+    sections.forEach(function(s){obs.observe(s);});
+  }
+})();
+</script>
+
+</body>
+</html>
